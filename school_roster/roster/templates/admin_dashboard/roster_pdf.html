@@ -1,0 +1,38 @@
+{% load roster_extras %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { font-family: Arial, sans-serif; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #333; padding: 4px; text-align: center; }
+    th { background-color: #f0f0f0; }
+</style>
+</head>
+<body>
+    <h2>Final Roster - Grade {{ class.grade }}-{{ class.section }} ({{ class.academic_year }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th><th>Name</th>
+                {% for subj in data.subjects %}<th>{{ subj }}</th>{% endfor %}
+                <th>Total</th><th>Average</th><th>Rank</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in data.roster %}
+            <tr>
+                <td>{{ row.student.roll_number }}</td>
+                <td>{{ row.student.first_name }} {{ row.student.last_name }}</td>
+                {% for subj in data.subjects %}
+                    <td>{{ row.scores|get_item:subj|default:"-" }}</td>
+                {% endfor %}
+                <td>{{ row.total }}</td>
+                <td>{{ row.average }}</td>
+                <td>{{ row.rank }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

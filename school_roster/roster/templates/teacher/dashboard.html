@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Assignments</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Class</th><th>Subject</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {% for a in assignments %}
+        <tr>
+            <td>{{ a.class_assigned }}</td>
+            <td>{{ a.subject }}</td>
+            <td><a href="{% url 'enter_marks' a.id %}" class="btn btn-sm btn-primary">Enter Marks</a></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">No assignments.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

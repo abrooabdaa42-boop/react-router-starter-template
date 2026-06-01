@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard - Generate Roster</h2>
+<p>Select a class to view/generate the final roster:</p>
+<ul class="list-group">
+    {% for c in classes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ c }} ({{ c.academic_year }})
+            <a href="{% url 'view_roster' c.id %}" class="btn btn-primary btn-sm">View Roster</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
